@@ -1,0 +1,10 @@
+<% layout("layout") %>
+
+<h1 class="text-2xl font-bold mb-4">Stats for <%= link.code %></h1>
+
+<p><strong>Target URL:</strong> <%= link.target_url %></p>
+<p><strong>Total Clicks:</strong> <%= link.click_count %></p>
+<p><strong>Last Clicked:</strong> <%= link.last_clicked %></p>
+<p><strong>Created:</strong> <%= link.created_at %></p>
+
+<a href="/" class="text-blue-600 mt-4 inline-block">← Back</a>

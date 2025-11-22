@@ -1,0 +1,31 @@
+
+
+<h1 class="text-3xl font-bold mb-6">Dashboard</h1>
+
+<form action="/api/links" method="POST" class="mb-6 bg-white p-4 rounded shadow">
+  <input name="target_url" required placeholder="Long URL" class="p-2 border rounded w-full mb-2" />
+  <input name="code" required placeholder="Custom Code (6-8 chars)" class="p-2 border rounded w-full mb-2" />
+  <button class="bg-blue-600 text-white px-4 py-2 rounded">Create Short Link</button>
+</form>
+
+<table class="w-full bg-white shadow rounded">
+  <tr class="border-b bg-gray-50">
+    <th class="p-3">Code</th>
+    <th class="p-3">URL</th>
+    <th class="p-3">Clicks</th>
+    <th class="p-3">Action</th>
+  </tr>
+
+  <% links.forEach(l => { %>
+  <tr class="border-b">
+    <td class="p-3"><a href="/code/<%= l.code %>" class="text-blue-600"><%= l.code %></a></td>
+    <td class="p-3 truncate"><%= l.target_url %></td>
+    <td class="p-3"><%= l.click_count %></td>
+    <td class="p-3">
+      <form action="/api/links/<%= l.code %>?_method=DELETE" method="POST">
+        <button formaction="/api/links/<%= l.code %>" formmethod="POST" onclick="return confirm('Delete?')" class="text-red-600">Delete</button>
+      </form>
+    </td>
+  </tr>
+  <% }) %>
+</table>
